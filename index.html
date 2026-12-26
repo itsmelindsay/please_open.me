@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Something for You ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffe0eb, #ffc1d6, #fff0f5);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    color: #80334f;
+}
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    color: #ff6b9a;
+    animation: float 7s linear infinite;
+    opacity: .6;
+    pointer-events: none;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.container {
+    background: rgba(255,255,255,.85);
+    width: 90%;
+    max-width: 480px;
+    padding: 38px 25px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 12px 40px #d76b8a40;
+    position: relative;
+    z-index: 2;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {opacity: 0; transform: translateY(25px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.emoji {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #d94f7b;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 15px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+button {
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 7px;
+    transition: .3s;
+    font-weight: bold;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+.yes {
+    background: #e75480;
+    color: white;
+}
+
+.no {
+    background: #ffe0eb;
+    color: #b7476c;
+}
+
+.hidden {
+    display: none;
+}
+
+.ending {
+    color: #d94f7b;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.small {
+    font-size: 12px;
+    color: #b46b83;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <section id="intro">
+        <div class="emoji">💌</div>
+        <h1>Hey, Jade! ❤️</h1>
+        <p>
+            I have something special to ask you.
+            I hope you can spare a little time to read this.
+            There are things I still want to tell you
+            and feelings I don't want to keep inside.
+        </p>
+        <button class="yes" onclick="nextPage('question1')">
+            Open my heart 💗
+        </button>
+    </section>
+
+    <section id="question1" class="hidden">
+        <div class="emoji">🥺❤️</div>
+        <h1>One Last Chance?</h1>
+        <p>
+            I know things haven't been easy for us. I know I've made mistakes, and I'm sorry for the times I hurt you. I'm also sorry for the times I forgot to make you feel prioritized, understood, and appreciated. I may have failed to show you how much you mean to me, but I'm here now, willing to make things right and make it up to you. I want to show you through my actions how much I value you, not just through my words. ❤️
+            <br><br>
+           I'm not asking you to forget everything. I'm asking if we can try again, slowly, and make things better together.
+
+I know it's not easy for you to make this decision, and I understand why you feel hesitant. But I hope you won't be afraid to give us another try. Even though you said you don't want this anymore, I still believe we have time to save our relationship, rebuild what we've lost, and make it stronger and healthier this time.
+
+I don't want us to look back someday and regret not trying one more time when we still had the chance. Ayoko rin umabot sa point na pati ako sumuko sa atin without knowing that I did everything I could to save what we have. I still believe in us, and I hope you can find a little space in your heart to believe in us again, too. ❤️
+            <br><br>
+            <b>Can you give me one last chance?</b>
+        </p>
+        <button class="yes" onclick="nextPage('question2')">
+            Yes, I'll give us a chance ❤️
+        </button>
+        <button class="no" onclick="showMessage('no1')">
+            I'm not ready
+        </button>
+        <p id="no1" class="hidden small">
+            I understand. I won't force you.
+            Your feelings matter too. ❤️
+        </p>
+    </section>
+
+    <section id="question2" class="hidden">
+        <div class="emoji">🌹</div>
+        <h1>One More Question...</h1>
+        <p>
+If we are given another chance, I want to create better memories with you. I want to spend special days with you, laugh with you, and remind you how much you mean to me.
+
+I want to be with you as we chase and achieve our dreams together. I want to support you in everything you do, be your number one fan, and be your safe place whenever life gets too heavy for you. I want to celebrate your victories, comfort you during your difficult days, and remind you that you don't have to face everything alone.
+
+I don't just want to be part of your happy moments. I want to be there through the challenges, growth, and everything in between. I want us to build a future where we both feel loved, supported, understood, and appreciated. ❤️
+            <br><br>
+            <b>Will you be my date on our anniversary? 💗</b>
+        </p>
+        <button class="yes" onclick="nextPage('ending')">
+            YES! I'll be your date! 💕
+        </button>
+        <button class="no" onclick="showMessage('no2')">
+            Maybe next time
+        </button>
+        <p id="no2" class="hidden small">
+            That's okay. I'll respect your decision.
+            Thank you for hearing me out. ❤️
+        </p>
+    </section>
+
+    <section id="ending" class="hidden">
+        <div class="emoji">💖🥹</div>
+        <h1>Thank You, My Love!</h1>
+        <p>
+            You don't know how happy this makes me.
+            I don't promise that everything will be perfect,
+            but I promise to keep learning, understanding,
+            and becoming a better person.
+            <br><br>
+            I want us to take things slowly,
+            communicate better, and choose each other
+            with love and understanding.
+            <br><br>
+            <span class="ending">
+                Here's to another chance and more memories
+                together. I love you, Jade. ❤️
+            </span>
+        </p>
+        <div class="emoji">💑</div>
+        <p class="small">January 6 will always be special to me. I hope we get to make more beautiful memories together. See you on our anniversary, my love. I hope it's another beautiful chapter for us. ❤️🥺</p>
+    </section>
+
+</div>
+
+<script>
+function nextPage(page) {
+    document.querySelectorAll('section').forEach(section => {
+        section.classList.add('hidden');
+    });
+
+    document.getElementById(page).classList.remove('hidden');
+}
+
+function showMessage(id) {
+    document.getElementById(id).classList.remove('hidden');
+}
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (15 + Math.random() * 20) + 'px';
+    heart.style.animationDuration = (4 + Math.random() * 5) + 's';
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 9000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
